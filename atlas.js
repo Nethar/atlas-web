@@ -48,6 +48,11 @@
     } else if (e.key === "Escape") { box.classList.remove("ano"); vstup.blur(); }
   });
   document.addEventListener("click", e => { if (!e.target.closest(".hledat")) box.classList.remove("ano"); });
+  // „Kde jsme“: aktuální záložku každého řádku posunout doprostřed (na mobilu se řádky posouvají)
+  document.querySelectorAll(".kde .rada").forEach(r => {
+    const a = r.querySelector("a.akt");
+    if (a) r.scrollLeft = a.offsetLeft - r.offsetLeft - (r.clientWidth - a.offsetWidth) / 2;
+  });
   // aktuální položku v bočním obsahu posunout do viditelné části
   const akt = document.querySelector(".strom li.akt");
   if (akt) akt.scrollIntoView({ block: "center" });
